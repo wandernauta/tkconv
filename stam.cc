@@ -12,8 +12,6 @@
 //
 // Om niet meerdere kopieën van het woordenboek in geheugen te hoeven laden/houden gebruiken we één Hunspell-instantie,
 // gedeeld onder mutex, met process lifetime. Hunspell is niet thread-safe.
-//
-// Zie https://sqlite.org/fts5.html#extending_fts5
 
 static std::mutex hunspell_mtx;
 static Hunhandle* hunspell;
@@ -22,11 +20,11 @@ typedef int (*tokenCb)(void* pCtx, int tflags, const char* pToken, int nToken, i
 
 struct Dutch
 {
-  // voor aanroepen en opruimen gewrapte tokenizer
+  // Voor aanroepen en opruimen gewrapte tokenizer (effectief const).
   Fts5Tokenizer* delegateInstance;
   fts5_tokenizer_v2 delegateVtable;
 
-  // voor aanroepen oorspronkelijke callback door onze callback
+  // Voor aanroepen oorspronkelijke callback door onze callback.
   void* delegateCtx;
   tokenCb delegateTokenCb;
 };
@@ -80,16 +78,12 @@ static int dutchTokenCb(void* pCtx, int tflags, const char* pToken, int nToken, 
   int sSize = Hunspell_stem2(hunspell, &stems, analysis, aSize);
   int rc = 0;
 
-  if (sSize == 0)
-  {
-    // Komt niet voor in woordenboek, gedrag onveranderd.
+  if (sSize == 0) {
+    // Token komt niet voor in woordenboek, zet 1:1 door.
     rc = self->delegateTokenCb(self->delegateCtx, tflags, pToken, nToken, iStart, iEnd);
-  }
-  else
-  {
+  } else {
     // Eén of meerdere grondvormen gevonden, indexeer of zoek de grondvormen.
-    for (int i = 0; i < sSize && rc == 0; i++)
-    {
+    for (int i = 0; i < sSize && rc == 0; i++) {
       rc = self->delegateTokenCb(self->delegateCtx, tflags, stems[i], (int)strlen(stems[i]), iStart, iEnd);
       tflags |= FTS5_TOKEN_COLOCATED;
     }
@@ -107,7 +101,7 @@ static int dutchTokenize(Fts5Tokenizer* p, void* pCtx, int flags, const char* pT
   std::lock_guard g(hunspell_mtx);
 
   if (flags & FTS5_TOKENIZE_QUERY || flags & FTS5_TOKENIZE_DOCUMENT) {
-    // stemmen alleen noodzakelijk aangeroepen voor document of query, stemmen noodzakelijk, niet voor snippets
+    // Aangeroepen voor query of document (niet voor snippet/auxiliary), dus we moeten aan de bak
     self->delegateCtx = pCtx;
     self->delegateTokenCb = xToken;
     pCtx = self;
@@ -121,8 +115,8 @@ static int dutchTokenizer(sqlite3* db, char**, const sqlite3_api_routines*)
 {
   int rc = SQLITE_OK;
 
+  // Zie https://sqlite.org/fts5.html#extending_fts5
   fts5_api* fts5 = nullptr;
-
   sqlite3_stmt* fts5stmt = nullptr;
   sqlite3_prepare(db, "select fts5(?)", -1, &fts5stmt, nullptr);
   sqlite3_bind_pointer(fts5stmt, 1, &fts5, "fts5_api_ptr", nullptr);
