@@ -12,6 +12,7 @@ cpphttplib = dependency('cpp-httplib', default_options: 'cpp-httplib_brotli=disa
 sqlitewriter_dep = dependency('sqlitewriter', static: true)
 doctest_dep=dependency('doctest')
 argparse_dep = dependency('argparse', version: '>=3')
+hunspell_dep = dependency('hunspell')
 
 vcs_ct=vcs_tag(command: ['git', 'describe', '--tags', '--always', '--dirty', '--abbrev=9'], 
       input:'git_version.h.in',
@@ -52,10 +53,10 @@ executable('oopull', 'oopull.cc', 'support.cc', 'siphash.cc',
 	argparse_dep, vcs_dep])
 
 
-executable('tkbot', 'tkbot.cc', 'support.cc', 'siphash.cc', 'scanmon.cc', 'search.cc',
+executable('tkbot', 'tkbot.cc', 'support.cc', 'siphash.cc', 'scanmon.cc', 'search.cc', 'stam.cc',
 	dependencies: [sqlitedep, json_dep, fmt_dep, cpphttplib,
 	sqlitewriter_dep, pugi_dep, simplesockets_dep,
-	argparse_dep, vcs_dep])
+	argparse_dep, vcs_dep, hunspell_dep])
 
 executable('tkfsck', 'tkfsck.cc', 'support.cc', 'siphash.cc', 
 	dependencies: [sqlitedep, json_dep, fmt_dep, cpphttplib,
@@ -68,11 +69,11 @@ executable('tkimprov', 'tkimprov.cc', 'support.cc', 'siphash.cc', 'meta.cc',
 	argparse_dep, vcs_dep])
 
 
-executable('tkindex', 'tkindex.cc', 'support.cc', 'siphash.cc', 'meta.cc',
+executable('tkindex', 'tkindex.cc', 'support.cc', 'siphash.cc', 'meta.cc', 'stam.cc',
 	dependencies: [sqlitedep, json_dep, fmt_dep,
 	simplesockets_dep,
 	cpphttplib, sqlitewriter_dep, pugi_dep,
-	argparse_dep, vcs_dep])
+	argparse_dep, vcs_dep, hunspell_dep])
 
 executable('tktool', 'tktool.cc', 'support.cc', 'siphash.cc', 'meta.cc',
 	dependencies: [sqlitedep, json_dep, fmt_dep,
@@ -95,10 +96,10 @@ executable('oppull', 'oppull.cc', 'support.cc', 'siphash.cc',
 
 
 executable('tkserv', 'tkserv.cc', 'support.cc', 'siphash.cc', 'sws.cc', 'users.cc', 'scanmon.cc', 'search.cc',
-		     'enrich.cc', 'ical.cc', 'sitemaps.cc',
+		     'enrich.cc', 'ical.cc', 'sitemaps.cc', 'stam.cc',
 	dependencies: [sqlitedep, json_dep,
 	simplesockets_dep, fmt_dep, cpphttplib, sqlitewriter_dep, pugi_dep,
-	argparse_dep, vcs_dep, bcryptcpp_dep])
+	argparse_dep, vcs_dep, bcryptcpp_dep, hunspell_dep])
 
 executable('playground', 'playground.cc', 'support.cc', 'siphash.cc',
 	dependencies: [sqlitedep, json_dep, fmt_dep,
@@ -115,6 +116,6 @@ executable('playground', 'playground.cc', 'support.cc', 'siphash.cc',
 #	argparse_dep, vcs_dep])
 
 
-executable('testrunner', 'testrunner.cc', 'ical.cc', 'icaltest.cc', 'support.cc',  'siphash.cc', 'search.cc', 'meta.cc',
-dependencies: [sqlitedep, json_dep, fmt_dep, sqlitedep, sqlitewriter_dep, doctest_dep, cpphttplib, simplesockets_dep])
+executable('testrunner', 'testrunner.cc', 'ical.cc', 'icaltest.cc', 'support.cc',  'siphash.cc', 'search.cc', 'meta.cc', 'stam.cc', 'stamtest.cc',
+dependencies: [sqlitedep, json_dep, fmt_dep, sqlitedep, sqlitewriter_dep, doctest_dep, cpphttplib, simplesockets_dep, hunspell_dep])
 

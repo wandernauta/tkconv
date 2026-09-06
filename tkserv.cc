@@ -20,6 +20,7 @@
 #include "search.hh"
 #include "ical.hh"
 #include "sitemaps.hh"
+#include "stam.hh"
 #include <sqlite3.h>
 
 using namespace std;
@@ -420,6 +421,11 @@ int main(int argc, char** argv)
   }
   catch (const std::runtime_error& err) {
     std::cout << err.what() << std::endl << args;
+    std::exit(1);
+  }
+
+  if (installDutchTokenizer(STAM_DEFAULT_AFF, STAM_DEFAULT_DIC) != SQLITE_OK) {
+    std::cout << "Could not load " STAM_DEFAULT_AFF " or " STAM_DEFAULT_DIC << std::endl;
     std::exit(1);
   }
 

@@ -149,7 +149,7 @@ Vergt een moderne linux/unix met diverse dependencies:
 ```bash
 apt-get install nlohmann-json3-dev libsqlite3-dev libpugixml-dev libssl-dev \
 zlib1g-dev poppler-utils catdoc imagemagick \
-pkg-config xmlstarlet libmagic-dev
+pkg-config xmlstarlet libmagic-dev libhunspell-dev hunspell-nl
 ```
 
 Begin met: meson setup build
@@ -163,8 +163,11 @@ goed](https://github.com/jgm/pandoc/releases/tag/3.5).
 
 ```bash
 brew install nlohmann-json sqlite pugixml poppler imagemagick pkgconf \
-xmlstarlet meson pandoc
+xmlstarlet meson pandoc hunspell
 ```
+
+De aff- en dic-bestanden voor Hunspell zijn niet te installeren met
+Homebrew maar verkrijgbaar via [Stichting OpenTaal](https://github.com/OpenTaal/opentaal-hunspell).
 
 Zie `mac-support/` voor installatie van `catdoc`.
 

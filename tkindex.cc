@@ -9,6 +9,7 @@
 #include "support.hh"
 #include <unordered_set>
 #include "meta.hh"
+#include "stam.hh"
 #include "argparse/argparse.hpp"
 
 using namespace std;
@@ -90,6 +91,12 @@ int main(int argc, char** argv)
     std::cout << err.what() << std::endl << args;
     std::exit(1);
   }
+
+  if (installDutchTokenizer(STAM_DEFAULT_AFF, STAM_DEFAULT_DIC) != 0) {
+    std::cout << "Could not load " STAM_DEFAULT_AFF " or " STAM_DEFAULT_DIC << std::endl;
+    std::exit(1);
+  }
+
   string limit = args.get<string>("begin");
   
   if (args.get<int>("--days") > 0) {

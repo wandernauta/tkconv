@@ -11,6 +11,7 @@
 #include "support.hh"
 #include "scanmon.hh"
 #include "argparse/argparse.hpp"
+#include "stam.hh"
 
 using namespace std;
 
@@ -143,6 +144,7 @@ int main(int argc, char** argv)
     std::cout << err.what() << std::endl << args;
     std::exit(1);
   }
+  installDutchTokenizer(STAM_DEFAULT_AFF, STAM_DEFAULT_DIC);
   string smtpserver = args.get<string>("--smtp-server");
   string fromaddr = args.get<string>("--sender-email");
   if(!smtpserver.empty() && fromaddr.empty()) {

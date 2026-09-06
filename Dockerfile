@@ -21,7 +21,9 @@ RUN apt-get update && \
     libpq-dev \
     sqlite3 \
     cmake \
-    xmlstarlet
+    xmlstarlet \
+    libhunspell-dev \
+    hunspell-nl
 
 # Set the working directory inside the container
 WORKDIR /workdir
